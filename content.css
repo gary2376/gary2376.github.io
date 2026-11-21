@@ -12,6 +12,9 @@
 .view-toggle { display:flex; gap:4px; }
 .view-toggle button { width:32px; height:32px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:15px; line-height:1; cursor:pointer; }
 .view-toggle button.active { border-color:var(--ink); color:var(--ink); background:var(--panel); }
+.row.multi-link { position:relative; cursor:pointer; }
+.row.multi-link .row-main::after { content:""; position:absolute; inset:0; }
+.row.multi-link .project-link { position:relative; z-index:1; }
 .search-box { margin:0 0 -8px; }
 .search-box input { width:100%; padding:14px 16px; border:1px solid var(--line); border-radius:0; background:transparent; font:14px "Noto Sans TC",sans-serif; color:var(--ink); -webkit-appearance:none; appearance:none; }
 .search-box input:focus { outline:none; border-color:var(--ink); }
