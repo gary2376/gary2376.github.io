@@ -170,18 +170,15 @@
     .section-lead { max-width: 680px; margin: 4px 0 0; color: var(--muted); font-size: 17px; }
 
     .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 52px 24px; }
-    .project { grid-column: span 5; min-width: 0; }
-    .project:nth-child(2) { grid-column: span 4; margin-top: 96px; }
-    .project:nth-child(3) { grid-column: span 3; margin-top: 36px; }
+    .project { grid-column: span 6; min-width: 0; }
+    .project:nth-child(even) { margin-top: 56px; }
     .visual {
       position: relative;
-      min-height: 390px;
+      min-height: 300px;
       overflow: hidden;
       border: 1px solid #c2c2bc;
       background: var(--panel);
     }
-    .project:nth-child(2) .visual { min-height: 330px; }
-    .project:nth-child(3) .visual { min-height: 290px; }
     .visual::before, .visual::after { content: ""; position: absolute; }
     .visual.project-image { display: grid; place-items: center; padding: clamp(18px, 3vw, 42px); background: #f8f8f6; }
     .visual.project-image::before, .visual.project-image::after { content: none; }
@@ -254,8 +251,8 @@
       section { padding-block: 78px; }
       .section-head { gap: 22px; margin-bottom: 40px; }
       .projects { grid-template-columns: 1fr; gap: 46px; }
-      .project, .project:nth-child(2), .project:nth-child(3) { grid-column: 1; margin-top: 0; }
-      .visual, .project:nth-child(2) .visual, .project:nth-child(3) .visual { min-height: 280px; }
+      .project, .project:nth-child(even) { grid-column: 1; margin-top: 0; }
+      .visual { min-height: 240px; }
       .facts { grid-template-columns: 1fr; }
       .event { grid-template-columns: 80px 1fr; }
       .event p { grid-column: 2; }
@@ -311,17 +308,27 @@
 
         <div class="projects">
           <article class="project">
-            <div class="visual project-image"><img src="assets/projects/tourism-poster-pipeline.png" alt="Tourism poster generation system pipeline" loading="lazy"></div>
+            <div class="visual project-image"><img src="assets/projects/weatherllm-agent-flow.png" alt="weatherLLM agent request flow" loading="lazy"></div>
             <div class="project-meta">
               <div>
-                <h3>AI Tourism Poster Generation</h3>
-                <p>Keeps your photo's actual shape, not just an AI reskin over a stock image. RAG pulls the location context, ControlNet-guided SDXL holds the structure while restyling it.</p>
-                <div class="tags"><span class="tag">RAG</span><span class="tag">SDXL</span><span class="tag">CONTROLNET</span></div>
+                <h3>weatherLLM</h3>
+                <p>One ReAct agent decides whether a question needs travel data (hybrid-search RAG) or live weather (MCP), with hard limits on steps and cost. Chat on one side, recommended places on the map.</p>
+                <div class="tags"><span class="tag">LANGGRAPH</span><span class="tag">RAG + MCP</span><span class="tag">GUARDRAILS</span></div>
               </div>
               <span class="number">01</span>
             </div>
           </article>
-
+          <article class="project">
+            <div class="visual project-image"><img src="assets/projects/ai-office-screen.png" alt="AI Office pixel-office interface showing Claude Code and Codex sessions" loading="lazy"></div>
+            <div class="project-meta">
+              <div>
+                <h3>AI Office</h3>
+                <p>See every Claude Code and Codex CLI session at a glance. The CLIs report their own state through hooks, so a pixel office shows who is working and who is waiting for you.</p>
+                <div class="tags"><span class="tag">HOOKS</span><span class="tag">ELECTRON</span><span class="tag">TYPESCRIPT</span></div>
+              </div>
+              <span class="number">02</span>
+            </div>
+          </article>
           <article class="project">
             <div class="visual project-image"><img src="assets/projects/water-level-cnn-lstm.png" alt="CNN-LSTM water-level forecasting architecture" loading="lazy"></div>
             <div class="project-meta">
@@ -330,19 +337,18 @@
                 <p>Built for the river stations that break most forecasts, not the easy ones. RMSE dropped from 20.72 to 0.016 at the high-variance sites, in under half a second per station.</p>
                 <div class="tags"><span class="tag">CNN–LSTM</span><span class="tag">TIME SERIES</span><span class="tag">DATA ENGINEERING</span></div>
               </div>
-              <span class="number">02</span>
+              <span class="number">03</span>
             </div>
           </article>
-
           <article class="project">
-            <div class="visual project-image"><img src="assets/projects/evacuation-support-system.png" alt="Multi-hazard evacuation support system workflow" loading="lazy"></div>
+            <div class="visual project-image"><img src="assets/projects/tourism-poster-pipeline.png" alt="Tourism poster generation system pipeline" loading="lazy"></div>
             <div class="project-meta">
               <div>
-                <h3>Construction and Implementation of a Multi-Hazard Evacuation Support System</h3>
-                <p>Not just a shelter map. Tracks personal health, emergency supplies, and evacuation routes together in real time, for Fukui Prefecture, Japan.</p>
-                <div class="tags"><span class="tag">FULL STACK</span><span class="tag">GEOSPATIAL</span><span class="tag">AI</span></div>
+                <h3>AI Tourism Poster Generation</h3>
+                <p>Keeps your photo's actual shape, not just an AI reskin over a stock image. RAG pulls the location context, ControlNet-guided SDXL holds the structure while restyling it.</p>
+                <div class="tags"><span class="tag">RAG</span><span class="tag">SDXL</span><span class="tag">CONTROLNET</span></div>
               </div>
-              <span class="number">03</span>
+              <span class="number">04</span>
             </div>
           </article>
         </div>
